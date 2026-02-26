@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)https://www.lncc.br/~borges/php/testar.html -->
+<html lang="pt-br"><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dionccle.sa</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+display:flex;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:white;
+min-height:100vh;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+body{flex-direction:column;}
+.sidebar{width:100%;flex-direction:row;overflow:auto;}
+.menu{display:flex;gap:5px;}
+.menu button{font-size:12px;padding:8px;}
+}
+
+.sidebar{
+width:260px;
+background:#020617;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:10px;
+border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.menu button{
+background:none;
+border:none;
+color:white;
+text-align:left;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu button:hover{
+background:rgba(255,255,255,0.1);
+}
+
+.main{
+flex:1;
+padding:20px;
+overflow:auto;
+}
+
+.section{display:none;}
+.active{display:block;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+h2{color:#38bdf8;margin-bottom:15px;}
+
+.counter{
+font-size:24px;
+text-align:center;
+margin-top:10px;
+}
+
+select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:none;
+background:#0ea5e9;
+color:white;
+font-weight:bold;
+}
+
+.dev{
+background:#facc15;
+color:black;
+padding:10px;
+text-align:center;
+border-radius:10px;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<div class="logo">dionccle.sa</div>
+
+<div class="menu">
+<button onclick="trocar(&#39;dashboard&#39;)">&#127968;</button>
+<button onclick="trocar(&#39;educacional&#39;)">&#128218;</button>
+<button onclick="trocar(&#39;organizacao&#39;)">&#128450;&#65039;</button>
+<button onclick="trocar(&#39;ia&#39;)">&#129302;</button>
+<button onclick="trocar(&#39;biblioteca&#39;)">&#128214;</button>
+<button onclick="trocar(&#39;extra&#39;)">&#128640;</button>
+<button onclick="trocar(&#39;institucional&#39;)">&#128100;</button>
+</div>
+</div>
+
+<div class="main">
+
+<div class="dev">&#9888;&#65039; Sistema em desenvolvimento</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+<h2>Painel</h2>
+<div class="grid">
+<div class="card"><h3>Data</h3><div class="counter" id="dataHoje">25/02/2026</div></div>
+<div class="card"><h3>Dia do Ano</h3><div class="counter" id="diaAno">57º</div></div>
+<div class="card"><h3>Dias Restantes</h3><div class="counter" id="diasRestantes">308 dias</div></div>
+</div>
+</div>
+
+<!-- EDUCACIONAL -->
+<div id="educacional" class="section">
+<h2>Ensino Médio</h2>
+<div class="grid">
+<div class="card">
+<h3>Matérias</h3>
+<select>
+<option>Língua Portuguesa</option>
+<option>Artes</option>
+<option>Matemática</option>
+<option>Física</option>
+<option>Química</option>
+<option>Biologia</option>
+<option>Geografia</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Professores</h3>
+<select>
+<option>Demerson</option>
+<option>Raphaela</option>
+<option>Ana Paula</option>
+<option>Alessandra</option>
+<option>Amanda</option>
+<option>Juliana</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Horários</h3>
+<select>
+<option>A definir</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- ORGANIZAÇÃO -->
+<div id="organizacao" class="section">
+<h2>Organização</h2>
+<div class="grid">
+<div class="card">
+<h3>Cronômetro</h3>
+<button onclick="start()">Iniciar</button>
+<button onclick="stop()">Parar</button>
+<div class="counter" id="tempo">0</div>
+</div>
+</div>
+</div>
+
+<!-- IA -->
+<div id="ia" class="section">
+<h2>IA</h2>
+<div class="grid">
+<div class="card"><h3>Gerar Ideias</h3></div>
+<div class="card"><h3>Explicar Matéria</h3></div>
+</div>
+</div>
+
+<!-- BIBLIOTECA -->
+<div id="biblioteca" class="section active">
+<h2>Biblioteca</h2>
+<div class="grid">
+<div class="card"><h3>PDF</h3></div>
+<div class="card"><h3>Apostilas</h3></div>
+</div>
+</div>
+
+<!-- EXTRA -->
+<div id="extra" class="section">
+<h2>Pessoal</h2>
+<div class="grid">
+<div class="card"><h3>Jogos</h3></div>
+<div class="card"><h3>Finanças</h3></div>
+</div>
+</div>
+
+<!-- INSTITUCIONAL -->
+<div id="institucional" class="section">
+<h2>Institucional</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Desenvolvedor</h3>
+<p><b>Nome:</b> Dionclei Soares Santos</p>
+<p><b>Profissão:</b> Aprendiz</p>
+</div>
+
+<div class="card">
+<h3>CNPJ</h3>
+<p>60.152.167/0001-08</p>
+</div>
+
+<div class="card">
+<h3>Endereços</h3>
+<p>Jardim Chapadão - Campinas/SP</p>
+<p>Apto 32 - Bloco 2</p>
+<br>
+<p>R. José Alves de Almeida, 262</p>
+<p>Barrolândia - BA</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function trocar(sec){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(sec).classList.add('active');
+}
+
+let hoje=new Date("2026-02-26");
+let inicio=new Date("2026-01-01");
+
+let diaAno=Math.floor((hoje-inicio)/(1000*60*60*24))+1;
+let restantes=365-diaAno;
+
+document.getElementById("dataHoje").innerText=hoje.toLocaleDateString('pt-BR');
+document.getElementById("diaAno").innerText=diaAno+"º";
+document.getElementById("diasRestantes").innerText=restantes+" dias";
+
+let tempo=0,rodando=false,inter;
+
+function start(){
+if(!rodando){
+rodando=true;
+inter=setInterval(()=>{
+tempo++;
+document.getElementById("tempo").innerText=tempo;
+},1000);
+}
+}
+
+function stop(){
+rodando=false;
+clearInterval(inter);
+}
+
+</script>
+
+
+</body></html>
